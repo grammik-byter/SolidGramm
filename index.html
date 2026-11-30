@@ -2,17 +2,23 @@
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<!-- Настройки для полноэкранного режима на iOS и Android -->
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#1c1c1e">
 <title>SolidGramm</title>
+<link rel="manifest" id="manifest-placeholder">
 <style>
   :root {
     --bg: linear-gradient(180deg, #252528 0%, #000000 100%);
-    --card: rgba(35, 35, 38, 0.7);
+    --card: rgba(38, 38, 42, 0.75);
     --text: #ffffff;
     --sub: #8e8e93;
     --accent: #0a84ff;
     --in: #262629;
-    --border: rgba(255, 255, 255, 0.1);
+    --border: rgba(255, 255, 255, 0.08);
   }
   [data-theme="light"] {
     --bg: linear-gradient(180deg, #e5e5ea 0%, #ffffff 100%);
@@ -21,128 +27,136 @@
     --sub: #6c6c70;
     --accent: #007aff;
     --in: #e5e5ea;
-    --border: rgba(0, 0, 0, 0.1);
+    --border: rgba(0, 0, 0, 0.08);
   }
-  * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, sans-serif; }
-  body { background: var(--bg); color: var(--text); height: 100vh; display: flex; justify-content: center; overflow: hidden; }
-  .app { width: 100%; max-width: 440px; height: 100%; display: flex; flex-direction: column; position: relative; border-inline: 1px solid var(--border); }
-  .scr { display: none; flex-direction: column; height: 100%; padding: 20px; }
+  * {
+    box-sizing: border-box; margin: 0; padding: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", Roboto, sans-serif;
+    -webkit-tap-highlight-color: transparent;
+    user-select: none;
+  }
+  input, .m { user-select: text; }
+  body {
+    background: var(--bg); color: var(--text);
+    height: 100dvh; display: flex; justify-content: center; overflow: hidden;
+    padding-top: env(safe-area-inset-top);
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+  .app { width: 100%; max-width: 440px; height: 100%; display: flex; flex-direction: column; position: relative; }
+  .scr { display: none; flex-direction: column; height: 100%; padding: 16px 20px; animation: fade 0.2s ease; }
   .scr.act { display: flex; }
-  .center { justify-content: center; gap: 14px; text-align: center; }
-  h1 { font-size: 28px; letter-spacing: -0.5px; }
-  p { color: var(--sub); font-size: 14px; margin-bottom: 8px; }
-  input { background: var(--card); border: 1px solid var(--border); color: var(--text); padding: 14px; border-radius: 14px; font-size: 16px; outline: none; transition: 0.2s; }
-  input:focus { border-color: var(--accent); }
-  button { background: var(--accent); color: #fff; border: none; padding: 14px; border-radius: 14px; font-size: 16px; font-weight: 600; cursor: pointer; transition: 0.2s; }
-  button:active { transform: scale(0.98); }
-  .ghost { background: none; color: var(--accent); padding: 6px 10px; font-size: 15px; }
+  @keyframes fade { from { opacity: 0.6; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
   
-  /* Push-уведомление с кодом */
-  #toast { position: absolute; top: -80px; left: 16px; right: 16px; background: var(--card); backdrop-filter: blur(16px); border: 1px solid var(--border); padding: 14px; border-radius: 16px; display: flex; justify-content: space-between; align-items: center; transition: 0.4s cubic-bezier(0.2, 0.8, 0.2, 1); z-index: 99; box-shadow: 0 10px 30px rgba(0,0,0,0.4); }
-  #toast.show { top: 16px; }
+  .center { justify-content: center; gap: 14px; text-align: center; }
+  .logo { width: 72px; height: 72px; border-radius: 22px; background: linear-gradient(135deg, #3a3a3c, #1c1c1e); border: 1px solid var(--border); margin: 0 auto 8px; display: flex; align-items: center; justify-content: center; font-size: 32px; font-weight: 800; box-shadow: 0 12px 24px rgba(0,0,0,0.4); }
+  h1 { font-size: 26px; letter-spacing: -0.5px; }
+  p { color: var(--sub); font-size: 14px; margin-bottom: 6px; }
+  input { background: var(--card); border: 1px solid var(--border); color: var(--text); padding: 15px; border-radius: 16px; font-size: 16px; outline: none; transition: 0.2s; }
+  input:focus { border-color: var(--accent); }
+  button { background: var(--accent); color: #fff; border: none; padding: 15px; border-radius: 16px; font-size: 16px; font-weight: 600; cursor: pointer; transition: 0.15s; }
+  button:active { transform: scale(0.96); opacity: 0.9; }
+  .ghost { background: none; color: var(--accent); padding: 6px 8px; font-size: 15px; font-weight: 500; }
 
-  /* Шапка и списки */
+  #toast { position: absolute; top: -90px; left: 16px; right: 16px; background: var(--card); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border: 1px solid var(--border); padding: 14px 16px; border-radius: 18px; display: flex; justify-content: space-between; align-items: center; transition: 0.4s cubic-bezier(0.2, 0.8, 0.2, 1); z-index: 99; box-shadow: 0 12px 32px rgba(0,0,0,0.5); }
+  #toast.show { top: 12px; }
+
   .top { display: flex; justify-content: space-between; align-items: center; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
-  .chat { display: flex; align-items: center; gap: 12px; padding: 14px 0; border-bottom: 1px solid var(--border); cursor: pointer; }
-  .ava { width: 46px; height: 46px; border-radius: 50%; background: linear-gradient(135deg, #555, #222); color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 700; overflow: hidden; flex-shrink: 0; }
+  .chat { display: flex; align-items: center; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--border); cursor: pointer; }
+  .chat:active { opacity: 0.7; }
+  .ava { width: 48px; height: 48px; border-radius: 50%; background: linear-gradient(135deg, #48484a, #2c2c2e); color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 700; overflow: hidden; flex-shrink: 0; }
   .ava img { width: 100%; height: 100%; object-fit: cover; }
 
-  /* Сообщения */
-  .msgs { flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; padding: 16px 0; }
-  .m { max-width: 78%; padding: 10px 14px; border-radius: 18px; font-size: 15px; line-height: 1.35; }
-  .in { background: var(--in); align-self: flex-start; border-bottom-left-radius: 4px; }
-  .out { background: var(--accent); color: #fff; align-self: flex-end; border-bottom-right-radius: 4px; }
-  .bar { display: flex; gap: 8px; padding-top: 10px; border-top: 1px solid var(--border); }
-  .bar input { flex: 1; border-radius: 22px; padding: 10px 16px; }
-  .bar button { width: 42px; height: 42px; border-radius: 50%; padding: 0; }
+  .msgs { flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 6px; padding: 14px 0; }
+  .m { max-width: 78%; padding: 10px 14px; border-radius: 20px; font-size: 15px; line-height: 1.35; }
+  .in { background: var(--in); align-self: flex-start; border-bottom-left-radius: 6px; }
+  .out { background: var(--accent); color: #fff; align-self: flex-end; border-bottom-right-radius: 6px; }
+  .bar { display: flex; gap: 8px; padding-top: 8px; border-top: 1px solid var(--border); align-items: center; }
+  .bar input { flex: 1; border-radius: 24px; padding: 11px 16px; }
+  .bar button { width: 42px; height: 42px; border-radius: 50%; padding: 0; flex-shrink: 0; }
 </style>
 </head>
 <body>
 
 <div class="app">
-  <!-- Уведомление для кода -->
   <div id="toast">
-    <div><strong style="font-size:13px; display:block;">SolidGramm SMS</strong><span id="toast-txt" style="font-size:14px; color:var(--sub);"></span></div>
+    <div><strong style="font-size:13px; display:block;">SolidGramm</strong><span id="toast-txt" style="font-size:14px; color:var(--sub);"></span></div>
     <button class="ghost" onclick="autoFill()">Вставить</button>
   </div>
 
-  <!-- 1. Вход -->
   <div id="s1" class="scr center act">
+    <div class="logo">S</div>
     <h1>SolidGramm</h1>
-    <p>Быстрый мессенджер без VPN</p>
+    <p>Введите номер для входа в приложение</p>
     <input type="tel" id="ph" placeholder="+7 (999) 000-00-00">
-    <button onclick="sendCode()">Получить код</button>
+    <button onclick="sendCode()">Продолжить</button>
   </div>
 
-  <!-- 2. Код -->
   <div id="s2" class="scr center">
-    <h1>Код подтверждения</h1>
-    <p id="ph-lbl">Отправлен в уведомлении</p>
-    <input type="text" id="cd" placeholder="5 цифр" maxlength="5" style="text-align:center; letter-spacing:4px; font-weight:bold;">
+    <h1>Код из SMS</h1>
+    <p id="ph-lbl">Проверьте уведомление сверху</p>
+    <input type="tel" id="cd" placeholder="•••••" maxlength="5" style="text-align:center; letter-spacing:6px; font-weight:bold; font-size:20px;">
     <button onclick="verifyCode()">Подтвердить</button>
-    <button class="ghost" onclick="go('s1')">Изменить номер</button>
+    <button class="ghost" onclick="go('s1')">Назад</button>
   </div>
 
-  <!-- 3. Профиль -->
   <div id="s3" class="scr center">
-    <h1>Ваш профиль</h1>
-    <p>Настройте отображение в чатах</p>
-    <input type="text" id="nk" placeholder="Никнейм">
+    <h1>Профиль</h1>
+    <p>Как вас будут видеть собеседники</p>
+    <input type="text" id="nk" placeholder="Имя или никнейм">
     <input type="text" id="un" placeholder="@username">
     <input type="file" id="av" accept="image/*" style="font-size:13px;">
-    <button onclick="saveProf()">Войти в чаты</button>
+    <button onclick="saveProf()">Запустить SolidGramm</button>
   </div>
 
-  <!-- 4. Чаты -->
   <div id="s4" class="scr">
     <div class="top">
-      <button class="ghost" onclick="theme()">🌓 Тема</button>
-      <strong>SolidGramm</strong>
+      <button class="ghost" onclick="theme()">🌓</button>
+      <strong style="font-size:17px;">Чаты</strong>
       <div class="ava" id="my-av" style="width:32px; height:32px; font-size:13px;">S</div>
     </div>
     <div class="chat" onclick="go('s5')">
       <div class="ava">Т</div>
-      <div><strong style="display:block; font-size:15px;">типо контакт</strong><span id="prev" style="color:var(--sub); font-size:13px;">Нет сообщений</span></div>
+      <div><strong style="display:block; font-size:15px;">типо контакт</strong><span id="prev" style="color:var(--sub); font-size:13px;">Нажмите, чтобы написать</span></div>
     </div>
   </div>
 
-  <!-- 5. Диалог -->
   <div id="s5" class="scr">
     <div class="top">
-      <button class="ghost" onclick="go('s4')">‹ Назад</button>
-      <strong style="font-size:15px;">типо контакт</strong>
+      <button class="ghost" onclick="go('s4')">‹ Чаты</button>
+      <strong style="font-size:16px;">типо контакт</strong>
       <button class="ghost" onclick="theme()">🌓</button>
     </div>
     <div class="msgs" id="box"></div>
     <div class="bar">
-      <input type="text" id="inp" placeholder="Сообщение..." onkeypress="if(event.key==='Enter') send()">
+      <input type="text" id="inp" placeholder="Сообщение" onkeypress="if(event.key==='Enter') send()">
       <button onclick="send()">↑</button>
     </div>
   </div>
 </div>
 
 <script>
+  // Генерация манифеста приложения на лету
+  const manifest = { name: "SolidGramm", short_name: "SolidGramm", start_url: ".", display: "standalone", background_color: "#000000", theme_color: "#1c1c1e" };
+  document.getElementById('manifest-placeholder').setAttribute('href', 'data:application/manifest+json,' + encodeURIComponent(JSON.stringify(manifest)));
+
   let genCode = '';
   const go = id => { document.querySelectorAll('.scr').forEach(s => s.classList.remove('act')); document.getElementById(id).classList.add('act'); };
   const theme = () => document.body.hasAttribute('data-theme') ? document.body.removeAttribute('data-theme') : document.body.setAttribute('data-theme', 'light');
 
   function sendCode() {
     const p = document.getElementById('ph').value.trim();
-    if (p.length < 5) return alert('Введите корректный номер');
+    if (p.length < 5) return alert('Введите номер телефона');
     genCode = String(Math.floor(10000 + Math.random() * 90000));
-    document.getElementById('ph-lbl').innerText = 'Код отправлен на ' + p;
-    document.getElementById('toast-txt').innerText = 'Ваш код: ' + genCode;
+    document.getElementById('ph-lbl').innerText = 'Отправлен на ' + p;
+    document.getElementById('toast-txt').innerText = 'Код доступа: ' + genCode;
     go('s2');
-    setTimeout(() => document.getElementById('toast').classList.add('show'), 300);
+    setTimeout(() => document.getElementById('toast').classList.add('show'), 250);
   }
 
-  function autoFill() {
-    document.getElementById('cd').value = genCode;
-    document.getElementById('toast').classList.remove('show');
-  }
+  function autoFill() { document.getElementById('cd').value = genCode; document.getElementById('toast').classList.remove('show'); }
 
   function verifyCode() {
-    if (document.getElementById('cd').value !== genCode) return alert('Неверный код! Посмотрите уведомление сверху.');
+    if (document.getElementById('cd').value !== genCode) return alert('Неверный код');
     document.getElementById('toast').classList.remove('show');
     go('s3');
   }
@@ -168,7 +182,7 @@
       b.innerHTML += `<div class="m in">Прив</div>`;
       document.getElementById('prev').innerText = 'Прив';
       b.scrollTop = b.scrollHeight;
-    }, 800);
+    }, 700);
   }
 </script>
 </body>

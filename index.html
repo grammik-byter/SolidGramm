@@ -6,70 +6,17 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="theme-color" content="#141416">
 <title>SolidGramm</title>
-<link rel="manifest" id="mf">
-<style>
-  :root{--bg:linear-gradient(180deg,#252529 0%,#050507 100%);--gl:linear-gradient(145deg,rgba(255,255,255,.12),rgba(255,255,255,.03));--gl2:rgba(28,28,32,.85);--bt:rgba(255,255,255,.28);--bs:rgba(255,255,255,.08);--tx:#fff;--sb:rgba(235,235,245,.55);--ac:linear-gradient(135deg,#2b95ff,#0066ff);--sh:0 20px 40px rgba(0,0,0,.55),inset 0 1px 1px rgba(255,255,255,.25)}
-  [data-theme="light"]{--bg:linear-gradient(180deg,#dcdce2 0%,#f5f5f7 100%);--gl:linear-gradient(145deg,rgba(255,255,255,.85),rgba(255,255,255,.45));--gl2:rgba(255,255,255,.92);--bt:#fff;--bs:rgba(0,0,0,.08);--tx:#111;--sb:rgba(60,60,67,.6);--sh:0 16px 36px rgba(0,0,0,.08),inset 0 1px 1px #fff}
-  *{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display",sans-serif;-webkit-tap-highlight-color:transparent;user-select:none}
-  input,.m{user-select:text}
-  body{background:var(--bg);color:var(--tx);height:100dvh;display:flex;justify-content:center;overflow:hidden;position:relative}
-  .orb{position:absolute;border-radius:50%;filter:blur(60px);pointer-events:none;animation:fl 8s infinite alternate ease-in-out}
-  .o1{width:260px;height:260px;background:rgba(130,130,145,.22);top:-40px;left:-50px}
-  .o2{width:220px;height:220px;background:rgba(10,132,255,.18);bottom:10%;right:-40px;animation-delay:-4s}
-  @keyframes fl{to{transform:translate(25px,30px) scale(1.1)}}
-  .app{width:100%;max-width:430px;height:100%;display:flex;flex-direction:column;position:relative;z-index:1}
-  .scr{display:none;flex-direction:column;height:100%;padding:14px 18px;animation:pop .25s ease}
-  .scr.act{display:flex}
-  @keyframes pop{from{opacity:0;transform:scale(.97) translateY(6px)}to{opacity:1;transform:none}}
-  .center{justify-content:center}
-  .card,.top,.chat,.bar,.in,#toast,.srch,.modal-box{background:var(--gl);backdrop-filter:blur(26px) saturate(160%);-webkit-backdrop-filter:blur(26px) saturate(160%);border:1px solid var(--bs);border-top:1px solid var(--bt);box-shadow:var(--sh)}
-  .card{border-radius:30px;padding:28px 22px;display:flex;flex-direction:column;gap:13px;text-align:center}
-  .logo{width:64px;height:64px;border-radius:20px;background:var(--gl);border-top:1px solid var(--bt);margin:0 auto;display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:800;box-shadow:var(--sh)}
-  h1{font-size:24px;letter-spacing:-.5px}
-  p{color:var(--sb);font-size:14px}
-  input{background:rgba(120,120,128,.15);border:1px solid var(--bs);border-top:1px solid var(--bt);color:var(--tx);padding:13px 15px;border-radius:16px;font-size:16px;outline:none}
-  input:focus{border-color:#2b95ff}
-  button{background:var(--ac);color:#fff;border:none;border-top:1px solid rgba(255,255,255,.45);padding:14px;border-radius:16px;font-size:16px;font-weight:600;cursor:pointer;transition:.15s;box-shadow:0 8px 20px rgba(10,132,255,.35)}
-  button:active{transform:scale(.95)}
-  .gh{background:rgba(120,120,128,.15);color:var(--tx);border:1px solid var(--bs);border-top:1px solid var(--bt);padding:7px 12px;border-radius:13px;font-size:14px;box-shadow:none}
-  #toast{position:absolute;top:-95px;left:16px;right:16px;padding:14px 16px;border-radius:22px;display:flex;justify-content:space-between;align-items:center;transition:.45s cubic-bezier(.2,.9,.3,1);z-index:99}
-  #toast.show{top:14px}
-  .av-pick{width:82px;height:82px;border-radius:50%;margin:2px auto;background:var(--gl);border:1px solid var(--bs);border-top:1px solid var(--bt);display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;overflow:hidden;position:relative;box-shadow:var(--sh)}
-  .av-pick img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
-  .top{border-radius:22px;padding:9px 14px;display:flex;justify-content:space-between;align-items:center;gap:8px}
-  .srch{margin-top:10px;border-radius:16px;padding:9px 14px;display:flex;align-items:center;gap:8px}
-  .srch input{background:none;border:none;padding:0;font-size:15px;width:100%}
-  .list{flex:1;overflow-y:auto;margin-top:10px;display:flex;flex-direction:column;gap:9px;padding-bottom:10px}
-  .chat{border-radius:22px;padding:12px 14px;display:flex;align-items:center;gap:12px;cursor:pointer;transition:.15s}
-  .chat:active{transform:scale(.98)}
-  .ava{width:46px;height:46px;border-radius:50%;background:linear-gradient(135deg,#555,#222);border-top:1px solid var(--bt);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;overflow:hidden;flex-shrink:0;position:relative}
-  .ava img{width:100%;height:100%;object-fit:cover}
-  .dot{width:10px;height:10px;background:#30d158;border-radius:50%;position:absolute;bottom:1px;right:1px;border:2px solid #1c1c1e}
-  .bdg{background:#0a84ff;color:#fff;font-size:11px;font-weight:700;padding:2px 7px;border-radius:10px}
-  .msgs{flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:7px;padding:12px 2px}
-  .m{max-width:80%;padding:9px 13px;border-radius:20px;font-size:15px;line-height:1.35;position:relative;word-wrap:break-word}
-  .m img{max-width:100%;border-radius:12px;display:block;margin-bottom:4px}
-  .in{align-self:flex-start;border-bottom-left-radius:6px}
-  .out{background:var(--ac);border-top:1px solid rgba(255,255,255,.45);color:#fff;align-self:flex-end;border-bottom-right-radius:6px}
-  .meta{font-size:10px;opacity:.75;display:flex;justify-content:flex-end;align-items:center;gap:4px;margin-top:3px}
-  .react{position:absolute;bottom:-8px;right:8px;background:var(--gl2);border:1px solid var(--bt);border-radius:10px;padding:1px 5px;font-size:11px;box-shadow:0 4px 10px rgba(0,0,0,.3)}
-  .bar{border-radius:26px;padding:6px;display:flex;gap:6px;align-items:center}
-  .bar input{flex:1;background:none;border:none;padding:8px 6px}
-  .bar button{width:38px;height:38px;border-radius:50%;padding:0;flex-shrink:0;font-size:17px}
-  .modal{position:absolute;inset:0;background:rgba(0,0,0,.55);backdrop-filter:blur(8px);display:none;align-items:center;justify-content:center;padding:20px;z-index:50}
-  .modal.act{display:flex}
-  .modal-box{width:100%;border-radius:28px;padding:24px;text-align:center;display:flex;flex-direction:column;gap:12px;background:var(--gl2)}
-</style>
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
-<div class="orb o1"></div><div class="orb o2"></div>
+<div class="orb o1"></div>
+<div class="orb o2"></div>
 <div class="app">
   <div id="toast">
     <div><strong style="font-size:13px;display:block">SolidGramm ID</strong><span id="tt" style="font-size:14px;color:var(--sb)"></span></div>
     <button class="gh" onclick="fill()">Вставить</button>
   </div>
 
-  <!-- 1. Вход -->
   <div id="s1" class="scr center act">
     <div class="card">
       <div class="logo">S</div>
@@ -80,7 +27,6 @@
     </div>
   </div>
 
-  <!-- 2. Код -->
   <div id="s2" class="scr center">
     <div class="card">
       <h1>Код доступа</h1>
@@ -91,7 +37,6 @@
     </div>
   </div>
 
-  <!-- 3. Профиль -->
   <div id="s3" class="scr center">
     <div class="card">
       <h1>Профиль</h1>
@@ -105,7 +50,6 @@
     </div>
   </div>
 
-  <!-- 4. Список чатов -->
   <div id="s4" class="scr">
     <div class="top">
       <button class="gh" onclick="thm()">🌓</button>
@@ -116,7 +60,6 @@
     <div class="list" id="clist"></div>
   </div>
 
-  <!-- 5. Диалог -->
   <div id="s5" class="scr">
     <div class="top">
       <button class="gh" onclick="go('s4')">‹</button>
@@ -134,9 +77,8 @@
     </div>
   </div>
 
-  <!-- Шторка своего профиля -->
   <div class="modal" id="pmod" onclick="if(event.target===this)this.classList.remove('act')">
-    <div class="modal-box">
+    <div class="mbox">
       <div class="ava" id="pav" style="width:76px;height:76px;font-size:28px;margin:0 auto">S</div>
       <h2 id="pnk">User</h2>
       <p id="pun" style="color:#2b95ff">@user</p>
@@ -147,23 +89,54 @@
 </div>
 
 <script>
-function openChat(id){cur=id;const x=chats[id];x.unread=0;document.getElementById('ctitle').innerText=x.name;document.getElementById('csub').innerText=x.sub;document.getElementById('csub').style.color=x.on?'#30d158':'var(--sb)';renderMsgs();go('s5')}
-function renderMsgs(){
-const b=document.getElementById('box');b.innerHTML='';
-chats[cur].msgs.forEach((m,idx)=>{
-b.innerHTML+=<div class="m ${m.out?'out':'in'}" ondblclick="react(${idx})">${m.img?'<img src="'+m.img+'">':''}${m.t||''}<div class="meta"><span>${m.tm}</span>${m.out?'<span style="color:'+(m.rd?'#7cf':'#fff')+'">✓✓</span>':''}</div>${m.rc?'<div class="react">'+m.rc+'</div>':''}</div>;
-});
-b.scrollTop=b.scrollHeight;
-}
-function react(idx){chats[cur].msgs[idx].rc=chats[cur].msgs[idx].rc?'':'❤️';renderMsgs()}
-function snd(imgUrl){
-const i=document.getElementById('inp'),t=i.value.trim();if(!t&&!imgUrl)return;
-const x=chats[cur],msg={t,img:imgUrl,out:true,tm:now(),rd:false};
-x.msgs.push(msg);i.value='';renderMsgs();
-setTimeout(()=>{msg.rd=true;if(cur===chats[cur].id)renderMsgs()},500);
-if(cur===1){
-setTimeout(()=>{document.getElementById('csub').innerText='печатает...'},600);
-setTimeout(()=>{document.getElementById('csub').innerText='в сети';const r=['Ого, реально как телега!','Имба дизайн 🔥','Работает без лагов','Красава!'];x.msgs.push({t:r[Math.floor(Math.random()*r.length)],out:false,tm:now(),rd:true});renderMsgs()},1600);
-}
-}
-function sndImg(el){if(el.files&&el.files){const r=new FileReader();r.onload=e=>snd(e.target.result);r.readAsDataURL(el.files)}}
+  let c = '', avData = '', cur = 0, me = { nk: 'User', un: '@user', ph: '' };
+  const chats = [
+    { id: 0, name: 'Избранное', ava: '★', col: 'linear-gradient(135deg,#2b95ff,#0051d5)', on: false, sub: 'облачное хранилище', unread: 0, msgs: [{ t: 'Сюда можно сохранять заметки и фото 📌', out: true, tm: '12:00', rd: true }] },
+    { id: 1, name: 'типо контакт', ava: 'Т', col: 'linear-gradient(135deg,#555,#222)', on: true, sub: 'в сети', unread: 1, msgs: [{ t: 'Ку! Зацени новый дизайн SolidGramm 🔥', out: false, tm: '18:30', rd: true }] },
+    { id: 2, name: 'SolidGramm News', ava: 'S', col: 'linear-gradient(135deg,#3a3a3c,#141416)', on: false, sub: 'официальный канал', unread: 0, msgs: [{ t: 'Добро пожаловать в SolidGramm! Работает в РФ без VPN.', out: false, tm: '09:00', rd: true }] }
+  ];
+  const go = i => { document.querySelectorAll('.scr').forEach(s => s.classList.remove('act')); document.getElementById(i).classList.add('act'); if (i === 's4') renderChats(); };
+  const thm = () => document.body.hasAttribute('data-theme') ? document.body.removeAttribute('data-theme') : document.body.setAttribute('data-theme', 'light');
+  const now = () => { const d = new Date(); return String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0'); };
+
+  function sCode() {
+    const p = document.getElementById('ph').value.trim();
+    if (p.length < 5) return alert('Введите номер');
+    me.ph = p; c = String(Math.floor(10000 + Math.random() * 90000));
+    document.getElementById('pl').innerText = 'Отправлен на ' + p;
+    document.getElementById('tt').innerText = 'Код: ' + c;
+    go('s2'); setTimeout(() => document.getElementById('toast').classList.add('show'), 200);
+  }
+  function fill() { document.getElementById('cd').value = c; document.getElementById('toast').classList.remove('show'); }
+  function vCode() { if (document.getElementById('cd').value !== c) return alert('Неверный код'); document.getElementById('toast').classList.remove('show'); go('s3'); }
+  function prevAv(el) { if (el.files && el.files[0]) { const r = new FileReader(); r.onload = e => { avData = e.target.result; document.getElementById('av-box').innerHTML = '<img src="' + avData + '">'; }; r.readAsDataURL(el.files[0]); } }
+  function sProf() { me.nk = document.getElementById('nk').value.trim() || 'User'; let u = document.getElementById('un').value.trim() || 'user'; me.un = u.startsWith('@') ? u : '@' + u; document.getElementById('mav').innerHTML = avData ? '<img src="' + avData + '">' : me.nk[0].toUpperCase(); go('s4'); }
+  function openProf() { document.getElementById('pnk').innerText = me.nk; document.getElementById('pun').innerText = me.un; document.getElementById('pph').innerText = me.ph; document.getElementById('pav').innerHTML = avData ? '<img src="' + avData + '">' : me.nk[0].toUpperCase(); document.getElementById('pmod').classList.add('act'); }
+
+  function renderChats() {
+    const q = document.getElementById('q').value.toLowerCase(), el = document.getElementById('clist'); el.innerHTML = '';
+    chats.filter(x => x.name.toLowerCase().includes(q)).forEach(x => {
+      const last = x.msgs[x.msgs.length - 1];
+      el.innerHTML += `<div class="chat" onclick="openChat(${x.id})"><div class="ava" style="background:${x.col}">${x.ava}${x.on ? '<span class="dot"></span>' : ''}</div><div style="flex:1;min-width:0"><div style="display:flex;justify-content:space-between"><strong style="font-size:15px">${x.name}</strong><span style="font-size:11px;color:var(--sb)">${last ? last.tm : ''}</span></div><div style="display:flex;justify-content:space-between;align-items:center;margin-top:2px"><span style="color:var(--sb);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${last ? (last.img ? '📷 Фото' : last.t) : ''}</span>${x.unread ? '<span class="bdg">' + x.unread + '</span>' : ''}</div></div></div>`;
+    });
+  }
+  function openChat(id) { cur = id; const x = chats[id]; x.unread = 0; document.getElementById('ctitle').innerText = x.name; document.getElementById('csub').innerText = x.sub; document.getElementById('csub').style.color = x.on ? '#30d158' : 'var(--sb)'; renderMsgs(); go('s5'); }
+  function renderMsgs() {
+    const b = document.getElementById('box'); b.innerHTML = '';
+    chats[cur].msgs.forEach((m, idx) => { b.innerHTML += `<div class="m ${m.out ? 'out' : 'in'}" ondblclick="react(${idx})">${m.img ? '<img src="' + m.img + '">' : ''}${m.t || ''}<div class="meta"><span>${m.tm}</span>${m.out ? '<span style="color:' + (m.rd ? '#7cf' : '#fff') + '">✓✓</span>' : ''}</div>${m.rc ? '<div class="react">' + m.rc + '</div>' : ''}</div>`; });
+    b.scrollTop = b.scrollHeight;
+  }
+  function react(idx) { chats[cur].msgs[idx].rc = chats[cur].msgs[idx].rc ? '' : '❤️'; renderMsgs(); }
+  function snd(imgUrl) {
+    const i = document.getElementById('inp'), t = i.value.trim(); if (!t && !imgUrl) return;
+    const x = chats[cur], msg = { t, img: imgUrl, out: true, tm: now(), rd: false }; x.msgs.push(msg); i.value = ''; renderMsgs();
+    setTimeout(() => { msg.rd = true; if (cur === x.id) renderMsgs(); }, 500);
+    if (cur === 1) {
+      setTimeout(() => { document.getElementById('csub').innerText = 'печатает...'; }, 600);
+      setTimeout(() => { document.getElementById('csub').innerText = 'в сети'; const r = ['Ого, реально как телега!', 'Имба дизайн 🔥', 'Работает без лагов', 'Красава!']; x.msgs.push({ t: r[Math.floor(Math.random() * r.length)], out: false, tm: now(), rd: true }); renderMsgs(); }, 1600);
+    }
+  }
+  function sndImg(el) { if (el.files && el.files[0]) { const r = new FileReader(); r.onload = e => snd(e.target.result); r.readAsDataURL(el.files[0]); } }
+</script>
+</body>
+</html>

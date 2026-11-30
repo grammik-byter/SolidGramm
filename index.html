@@ -34,6 +34,9 @@
   .gh{background:rgba(120,120,128,.15);color:var(--tx);border:1px solid var(--bs);border-top:1px solid var(--bt);padding:8px 12px;border-radius:14px;font-size:14px;box-shadow:none}
   #toast{position:absolute;top:-95px;left:16px;right:16px;padding:14px 16px;border-radius:22px;display:flex;justify-content:space-between;align-items:center;transition:.45s cubic-bezier(.2,.9,.3,1);z-index:99}
   #toast.show{top:14px}
+  .av-pick{width:86px;height:86px;border-radius:50%;margin:4px auto;background:var(--gl);border:1px solid var(--bs);border-top:1px solid var(--bt);display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;overflow:hidden;position:relative;box-shadow:var(--sh);transition:.2s}
+  .av-pick:active{transform:scale(.94)}
+  .av-pick img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
   .top{border-radius:22px;padding:10px 14px;display:flex;justify-content:space-between;align-items:center}
   .chat{margin-top:14px;border-radius:24px;padding:14px;display:flex;align-items:center;gap:12px;cursor:pointer}
   .ava{width:46px;height:46px;border-radius:50%;background:linear-gradient(135deg,#555,#222);border-top:1px solid var(--bt);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;overflow:hidden;flex-shrink:0}
@@ -78,10 +81,13 @@
   <div id="s3" class="scr center">
     <div class="card">
       <h1>Профиль</h1>
-      <p>Настройте отображение в чатах</p>
+      <label class="av-pick" id="av-box">
+        <span style="font-size:26px">📷</span>
+        <span style="font-size:11px;color:var(--sb);margin-top:2px">Фото</span>
+        <input type="file" id="av" accept="image/*" hidden onchange="prevAv(this)">
+      </label>
       <input type="text" id="nk" placeholder="Никнейм">
       <input type="text" id="un" placeholder="@username">
-      <input type="file" id="av" accept="image/*" style="font-size:13px">
       <button onclick="sProf()">Войти в чаты</button>
     </div>
   </div>
@@ -114,13 +120,14 @@
 
 <script>
   document.getElementById('mf').href='data:application/manifest+json,'+encodeURIComponent('{"name":"SolidGramm","short_name":"SolidGramm","start_url":".","display":"standalone","background_color":"#050507","theme_color":"#252529"}');
-  let c='';
+  let c='',avData='';
   const go=i=>{document.querySelectorAll('.scr').forEach(s=>s.classList.remove('act'));document.getElementById(i).classList.add('act')};
   const thm=()=>document.body.hasAttribute('data-theme')?document.body.removeAttribute('data-theme'):document.body.setAttribute('data-theme','light');
   function sCode(){const p=document.getElementById('ph').value.trim();if(p.length<5)return alert('Введите номер');c=String(Math.floor(10000+Math.random()*90000));document.getElementById('pl').innerText='Отправлен на '+p;document.getElementById('tt').innerText='Код: '+c;go('s2');setTimeout(()=>document.getElementById('toast').classList.add('show'),200)}
   function fill(){document.getElementById('cd').value=c;document.getElementById('toast').classList.remove('show')}
   function vCode(){if(document.getElementById('cd').value!==c)return alert('Неверный код');document.getElementById('toast').classList.remove('show');go('s3')}
-  function sProf(){const n=document.getElementById('nk').value.trim()||'U',f=document.getElementById('av').files;if(f){const r=new FileReader();r.onload=e=>document.getElementById('mav').innerHTML='<img src="'+e.target.result+'">';r.readAsDataURL(f)}else document.getElementById('mav').innerText=n.toUpperCase();go('s4')}
+  function prevAv(el){if(el.files&&el.files[0]){const r=new FileReader();r.onload=e=>{avData=e.target.result;document.getElementById('av-box').innerHTML='<img src="'+avData+'">'};r.readAsDataURL(el.files[0])}}
+  function sProf(){const n=document.getElementById('nk').value.trim()||'U';if(avData)document.getElementById('mav').innerHTML='<img src="'+avData+'">';else document.getElementById('mav').innerText=n[0].toUpperCase();go('s4')}
   function snd(){const i=document.getElementById('inp'),t=i.value.trim(),b=document.getElementById('box');if(!t)return;b.innerHTML+='<div class="m out">'+t+'</div>';document.getElementById('prv').innerText=t;i.value='';b.scrollTop=b.scrollHeight;setTimeout(()=>{b.innerHTML+='<div class="m in">Прив</div>';document.getElementById('prv').innerText='Прив';b.scrollTop=b.scrollHeight},600)}
 </script>
 </body>

@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SolidGramm</title>
+    <style>
+        :root {
+            --bg-gradient: linear-gradient(180deg, #2c2c2e 0%, #000000 100%);
+            --header-bg: rgba(28, 28, 30, 0.85);
+            --text-color: #ffffff;
+            --subtext-color: #8e8e93;
+            --accent-color: #0a84ff;
+            --msg-in-bg: #262629;
+            --msg-out-bg: #0a84ff;
+            --input-bg: #1c1c1e;
+            --border-color: #38383a;
+        }
+
+        [data-theme="light"] {
+            --bg-gradient: linear-gradient(180deg, #e5e5ea 0%, #ffffff 100%);
+            --header-bg: rgba(242, 242, 247, 0.9);
+            --text-color: #000000;
+            --subtext-color: #6c6c70;
+            --accent-color: #007aff;
+            --msg-in-bg: #e5e5ea;
+            --msg-out-bg: #007aff;
+            --input-bg: #ffffff;
+            --border-color: #d1d1d6;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+        body { background: var(--bg-gradient); color: var(--text-color); height: 100vh; display: flex; justify-content: center; overflow: hidden; }
+        .app-container { width: 100%; max-width: 480px; height: 100%; display: flex; flex-direction: column; position: relative; border-left: 1px solid var(--border-color); border-right: 1px solid var(--border-color); }
+        
+        .screen { display: none; flex-direction: column; height: 100%; width: 100%; }
+        .screen.active { display: flex; }
+
+        .auth-box { padding: 40px 24px; display: flex; flex-direction: column; gap: 16px; margin-top: 10%; }
+        .auth-box h1 { font-size: 28px; text-align: center; margin-bottom: 8px; }
+        .auth-box p { color: var(--subtext-color); text-align: center; font-size: 14px; margin-bottom: 16px; }
+        input { background: var(--input-bg); border: 1px solid var(--border-color); color: var(--text-color); padding: 14px; border-radius: 12px; font-size: 16px; outline: none; }
+        button.primary-btn { background: var(--accent-color); color: #fff; border: none; padding: 14px; border-radius: 12px; font-size: 16px; font-weight: 600; cursor: pointer; }
+        
+        .header { background: var(--header-bg); backdrop-filter: blur(10px); padding: 12px 16px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border-color); }
+        .header-title { font-size: 20px; font-weight: 700; }
+        .icon-btn { background: none; border: none; color: var(--accent-color); font-size: 16px; cursor: pointer; }
+
+        .chat-list { flex: 1; overflow-y: auto; padding: 8px 0; }
+        .chat-item { display: flex; align-items: center; padding: 12px 16px; gap: 12px; cursor: pointer; border-bottom: 1px solid rgba(142, 142, 147, 0.15); }
+        .avatar { width: 48px; height: 48px; border-radius: 50%; background: #636366; color: #fff; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 20px; overflow: hidden; flex-shrink: 0; }
+        .avatar img { width: 100%; height: 100%; object-fit: cover; }
+        .chat-info { flex: 1; }
+        .chat-name { font-weight: 600; font-size: 16px; margin-bottom: 4px; }
+        .chat-preview { color: var(--subtext-color); font-size: 14px; }
+
+        .messages-area { flex: 1; padding: 16px; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; }
+        .msg { max-width: 75%; padding: 10px 14px; border-radius: 18px; font-size: 15px; line-height: 1.4; word-wrap: break-word; }
+        .msg.in { background: var(--msg-in-bg); align-self: flex-start; border-bottom-left-radius: 4px; }
+        .msg.out { background: var(--msg-out-bg); color: #fff; align-self: flex-end; border-bottom-right-radius: 4px; }
+        .timestamp { text-align: center; color: var(--subtext-color); font-size: 12px; margin: 8px 0; }
+
+        .input-bar { background: var(--header-bg); padding: 10px 12px; display: flex; gap: 10px; align-items: center; border-top: 1px solid var(--border-color); }
+        .input-bar input { flex: 1; border-radius: 20px; padding: 10px 16px; }
+        .send-btn { background: var(--accent-color); color: #fff; border: none; width: 36px; height: 36px; border-radius: 50%; cursor: pointer; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+<div class="app-container">
+    <div id="screen-phone" class="screen active">
+        <div class="auth-box">
+            <h1>SolidGramm</h1>
+            <p>Введите номер телефона для входа или регистрации</p>
+            <input type="tel" id="phone-input" placeholder="+7 (999) 000-00-00">
+            <button class="primary-btn" onclick="goToCode()">Получить код</button>
+        </div>
+    </div>
+
+    <div id="screen-code" class="screen">
+        <div class="auth-box">
+            <h1>Код из SMS</h1>
+            <p id="phone-display">Отправлен на номер</p>
+            <input type="text" id="code-input" placeholder="12345" maxlength="5">
+            <button class="primary-btn" onclick="goToProfile()">Подтвердить</button>
+        </div>
+    </div>
+
+    <div id="screen-profile" class="screen">
+        <div class="auth-box">
+            <h1>Ваш профиль</h1>
+            <p>Укажите данные для SolidGramm</p>
+            <input type="text" id="nick-input" placeholder="Никнейм (например: Алекс)">
+            <input type="text" id="user-input" placeholder="@username">
+            <input type="file" id="avatar-input" accept="image/*">
+            <button class="primary-btn" onclick="finishAuth()">Начать общение</button>
+        </div>
+    </div>
+
+    <div id="screen-chats" class="screen">
+        <div class="header">
+            <button class="icon-btn" onclick="toggleTheme()">Тема</button>
+            <div class="header-title">SolidGramm</div>
+            <div class="avatar" id="my-avatar" style="width: 32px; height: 32px; font-size: 14px;">S</div>
+        </div>
+        <div class="chat-list">
+            <div class="chat-item" onclick="openChat('типо контакт')">
+                <div class="avatar">Т</div>
+                <div class="chat-info">
+                    <div class="chat-name">типо контакт</div>
+                    <div class="chat-preview" id="last-msg">Нет сообщений</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="screen-dialog" class="screen">
+        <div class="header">
+            <button class="icon-btn" onclick="backToChats()">Назад</button>
+            <div class="header-title" id="chat-title" style="font-size: 16px;">типо контакт</div>
+            <button class="icon-btn" onclick="toggleTheme()">Тема</button>
+        </div>
+        <div class="messages-area" id="messages-area">
+            <div class="timestamp">SolidGramm • Сегодня</div>
+        </div>
+        <div class="input-bar">
+            <input type="text" id="msg-input" placeholder="Message" onkeypress="if(event.key==='Enter') sendMessage()">
+            <button class="send-btn" onclick="sendMessage()">↑</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    function showScreen(id) {
+        document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+        document.getElementById(id).classList.add('active');
+    }
+
+    function goToCode() {
+        const phone = document.getElementById('phone-input').value;
+        if (!phone) return alert('Введите номер!');
+        document.getElementById('phone-display').innerText = 'Код отправлен на ' + phone;
+        showScreen('screen-code');
+    }
+
+    function goToProfile() {
+        const code = document.getElementById('code-input').value;
+        if (code.length < 4) return alert('Введите код (любые 4-5 цифр)');
+        showScreen('screen-profile');
+    }
+
+    function finishAuth() {
+        const nick = document.getElementById('nick-input').value || 'Пользователь';
+        const fileInput = document.getElementById('avatar-input');
+        
+        if (fileInput.files && fileInput.files) {
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                document.getElementById('my-avatar').innerHTML = '<img src="' + e.target.result + '">';
+            };
+            reader.readAsDataURL(fileInput.files);
+        } else {
+            document.getElementById('my-avatar').innerText = nick.toUpperCase();
+        }
+        showScreen('screen-chats');
+    }
+
+    function openChat(name) {
+        document.getElementById('chat-title').innerText = name;
+        showScreen('screen-dialog');
+    }
+
+    function backToChats() {
+        showScreen('screen-chats');
+    }
+
+    function toggleTheme() {
+        const body = document.body;
+        if (body.getAttribute('data-theme') === 'light') {
+            body.removeAttribute('data-theme');
+        } else {
+            body.setAttribute('data-theme', 'light');
+        }
+    }
+
+    function sendMessage() {
+        const input = document.getElementById('msg-input');
+        const text = input.value.trim();
+        if (!text) return;
+
+        const area = document.getElementById('messages-area');
+        const outMsg = document.createElement('div');
+        outMsg.className = 'msg out';
+        outMsg.textContent = text;
+        area.appendChild(outMsg);
+
+        document.getElementById('last-msg').textContent = text;
+        input.value = '';
+        area.scrollTop = area.scrollHeight;
+
+        setTimeout(function() {
+            const inMsg = document.createElement('div');
+            inMsg.className = 'msg in';
+            inMsg.textContent = 'Прив';
+            area.appendChild(inMsg);
+
+            document.getElementById('last-msg').textContent = 'Прив';
+            area.scrollTop = area.scrollHeight;
+        }, 1000);
+    }
+</script>
+</body>
+</html>
